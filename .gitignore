@@ -1,0 +1,6 @@
+# Raw interview notes can identify people. Only anonymised summaries are committed.
+docs/interviews/private/
+
+.venv/
+__pycache__/
+.DS_Store
