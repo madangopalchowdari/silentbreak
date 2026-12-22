@@ -1,0 +1,641 @@
+# Phase 0 case list. Rules and status: case-selection.md.
+# `result` in each snippet is the value compared between versions.
+# `flag` is the line a tool must point at to count as catching the case.
+# `extra` pins companion packages to the same version on both sides.
+# Reserves are listed in the order they would be used.
+cases:
+  - id: pd-cow-column-write
+    status: selected
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: semantics
+    symbol: pandas.Series.iloc.__setitem__
+    change: "Writing to a column taken from a DataFrame no longer changes the DataFrame."
+    trigger: "A Series or subset taken from a DataFrame is modified, and the original is read afterwards."
+    code: |
+      import pandas as pd
+
+      df = pd.DataFrame({"a": [1, 2, 3]})
+      col = df["a"]
+      col.iloc[0] = 99
+      result = df["a"].tolist()
+    flag: "col.iloc[0] = 99"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L96-L99
+      quote: "thus never modifies the original"
+
+  - id: pd-string-dtype-check
+    status: selected
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: dtype
+    symbol: pandas.Series.dtype
+    change: "String columns are inferred as str, so checks for object dtype miss them."
+    trigger: "A dtype is compared with object to find string columns."
+    code: |
+      import pandas as pd
+
+      df = pd.DataFrame({"name": ["x", "y"], "n": [1, 2]})
+      result = [c for c in df.columns if df[c].dtype == object]
+    flag: "result = [c for c in df.columns if df[c].dtype == object]"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L71-L72
+      quote: "checking for the ``.dtype`` being object dtype"
+
+  - id: pd-datetime-to-int
+    status: selected
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: dtype
+    symbol: pandas.to_datetime
+    change: "Parsed datetimes use microseconds, so integer timestamps are 1000 times smaller."
+    trigger: "A datetime built without an explicit unit is converted to int64."
+    code: |
+      import pandas as pd
+
+      when = pd.to_datetime(pd.Series(["2024-03-22 11:36"]))
+      result = when.astype("int64").tolist()
+    flag: "result = when.astype(\"int64\").tolist()"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L501-L502
+      quote: "converting to integers, which will give integers 1000x smaller"
+
+  - id: pd-groupby-observed
+    status: selected
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: default
+    symbol: pandas.DataFrame.groupby
+    change: "Unused categories no longer get a row."
+    trigger: "groupby on a categorical key with unused categories, without observed."
+    code: |
+      import pandas as pd
+
+      key = pd.Categorical(["a", "a"], categories=["a", "b"])
+      df = pd.DataFrame({"key": key, "value": [1, 2]})
+      result = df.groupby("key")["value"].sum()
+    flag: "result = df.groupby(\"key\")[\"value\"].sum()"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L1128-L1128
+      quote: "Changed the default value of ``observed`` in :meth:`DataFrame.groupby`"
+
+  - id: pd-read-csv-none
+    status: selected
+    library: pandas
+    old: "1.5.3"
+    new: "2.0.3"
+    python: "3.10"
+    extra: ["numpy==1.26.4"]
+    kind: semantics
+    symbol: pandas.read_csv
+    change: "The text None is read as a missing value."
+    trigger: "A text column contains None, and neither na_values nor keep_default_na is set to prevent it."
+    code: |
+      from io import StringIO
+
+      import pandas as pd
+
+      text = "name\nNone\nAda\n"
+      df = pd.read_csv(StringIO(text))
+      result = int(df["name"].isna().sum())
+    flag: "df = pd.read_csv(StringIO(text))"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v2.0.0.rst#L835-L835
+      quote: "Added ``\"None\"`` to default ``na_values`` in :func:`read_csv`"
+
+  - id: pd-merge-inner-order
+    status: selected
+    library: pandas
+    old: "2.1.4"
+    new: "2.2.3"
+    python: "3.11"
+    extra: ["numpy==1.26.4"]
+    kind: order
+    symbol: pandas.merge
+    change: "Inner joins keep the order of the left keys."
+    trigger: "Inner merge with repeated left keys and sort=False (the default), where row order matters."
+    code: |
+      import pandas as pd
+
+      left = pd.DataFrame({"a": [1, 2, 1]})
+      right = pd.DataFrame({"a": [1, 2]})
+      result = pd.merge(left, right, on="a")["a"].tolist()
+    flag: "result = pd.merge(left, right, on=\"a\")[\"a\"].tolist()"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v2.2.0.rst#L396-L400
+      quote: "inner joins with non-unique left join keys"
+
+  - id: pd-get-dummies-bool
+    status: selected
+    library: pandas
+    old: "1.5.3"
+    new: "2.0.3"
+    python: "3.10"
+    extra: ["numpy==1.26.4"]
+    kind: default
+    symbol: pandas.get_dummies
+    change: "Dummy columns are bool instead of uint8."
+    trigger: "get_dummies without dtype."
+    code: |
+      import pandas as pd
+
+      result = pd.get_dummies(pd.Series(["a", "b"]))
+    flag: "result = pd.get_dummies(pd.Series([\"a\", \"b\"]))"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v2.0.0.rst#L809-L809
+      quote: "Default value of ``dtype`` in :func:`get_dummies` is changed to ``bool`` from ``uint8``"
+
+  - id: pd-read-csv-category
+    status: selected
+    library: pandas
+    old: "3.0.6"
+    new: "3.1.2"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: semantics
+    symbol: pandas.read_csv
+    change: "Numeric-looking categories become numbers, which drops leading zeros."
+    trigger: "dtype=\"category\" on a column whose values all look numeric."
+    code: |
+      from io import StringIO
+
+      import pandas as pd
+
+      text = "zip\n02139\n10001\n"
+      df = pd.read_csv(StringIO(text), dtype="category")
+      result = df["zip"].tolist()
+    flag: "df = pd.read_csv(StringIO(text), dtype=\"category\")"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.1.0.rst#L242-L244
+      quote: "now gets integer categories, dropping the leading zeros"
+
+  - id: np-float32-scalar-promotion
+    status: selected
+    library: numpy
+    old: "1.26.4"
+    new: "2.0.2"
+    python: "3.12"
+    extra: []
+    kind: dtype
+    symbol: numpy.ndarray.__mul__
+    change: "A float64 scalar turns a float32 array into float64."
+    trigger: "float32 array combined with a NumPy float64 scalar."
+    code: |
+      import numpy as np
+
+      x = np.array([1, 2], dtype=np.float32)
+      scale = np.float64(0.5)
+      result = x * scale
+    flag: "result = x * scale"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/numpy_2_0_migration_guide.rst#L51-L52
+      quote: "will now return a float64 array"
+
+  - id: np-string-to-bool
+    status: selected
+    library: numpy
+    old: "1.26.4"
+    new: "2.0.2"
+    python: "3.12"
+    extra: []
+    kind: semantics
+    symbol: numpy.ndarray.astype
+    change: "The string \"0\" converts to True."
+    trigger: "String array holding \"0\" cast to bool."
+    code: |
+      import numpy as np
+
+      flags = np.array(["0", "1"])
+      result = flags.astype(bool)
+    flag: "result = flags.astype(bool)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.0.0-notes.rst#L1293-L1293
+      quote: "a string of ``\"0\"`` will be considered ``True``"
+
+  - id: np-solve-batched
+    status: selected
+    library: numpy
+    old: "1.26.4"
+    new: "2.0.2"
+    python: "3.12"
+    extra: []
+    kind: semantics
+    symbol: numpy.linalg.solve
+    change: "A stack of vectors is now treated as one matrix."
+    trigger: "solve(a, b) where b has exactly one dimension fewer than a, and b is not 1-D."
+    code: |
+      import numpy as np
+
+      a = np.stack([np.eye(2), 2 * np.eye(2)])
+      b = np.array([[1.0, 2.0], [3.0, 4.0]])
+      result = np.linalg.solve(a, b)
+    flag: "result = np.linalg.solve(a, b)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.0.0-notes.rst#L450-L456
+      quote: "ambiguous when ``b`` had 1 fewer dimensions than ``a``"
+
+  - id: np-eig-complex
+    status: selected
+    library: numpy
+    old: "2.4.6"
+    new: "2.5.5"
+    python: "3.12"
+    extra: []
+    kind: dtype
+    symbol: numpy.linalg.eigvals
+    change: "Eigenvalues are always complex, even when all are real."
+    trigger: "eig or eigvals on a real matrix whose eigenvalues are all real."
+    code: |
+      import numpy as np
+
+      a = np.array([[2.0, 1.0], [0.0, 3.0]])
+      result = np.linalg.eigvals(a)
+    flag: "result = np.linalg.eigvals(a)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.5.0-notes.rst#L209-L209
+      quote: "now always return complex arrays"
+
+  - id: np-clip-nan
+    status: selected
+    library: numpy
+    old: "1.24.4"
+    new: "1.25.2"
+    python: "3.11"
+    extra: []
+    kind: semantics
+    symbol: numpy.clip
+    change: "A NaN bound makes the result NaN instead of being ignored."
+    trigger: "clip with a scalar bound that is NaN."
+    code: |
+      import numpy as np
+
+      low = np.nan
+      result = np.clip(np.array([1.0, 2.0, 3.0]), low, 2.0)
+    flag: "result = np.clip(np.array([1.0, 2.0, 3.0]), low, 2.0)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/1.25.0-notes.rst#L129-L130
+      quote: "will now propagate ``np.nan`` values passed as ``min`` or ``max``"
+
+  - id: np-genfromtxt-str
+    status: selected
+    library: numpy
+    old: "1.26.4"
+    new: "2.0.2"
+    python: "3.12"
+    extra: []
+    kind: default
+    symbol: numpy.genfromtxt
+    change: "Text is returned as str instead of bytes."
+    trigger: "genfromtxt reading text with dtype=None, without encoding."
+    code: |
+      from io import StringIO
+
+      import numpy as np
+
+      result = np.genfromtxt(StringIO("a,b"), delimiter=",", dtype=None)
+    flag: "result = np.genfromtxt(StringIO(\"a,b\"), delimiter=\",\", dtype=None)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.0.0-notes.rst#L412-L413
+      quote: "returned values will now be unicode strings rather than bytes"
+
+  - id: sk-kmeans-n-init
+    status: selected
+    library: scikit-learn
+    old: "1.3.2"
+    new: "1.4.2"
+    python: "3.11"
+    extra: ["numpy==1.26.4", "scipy==1.12.0"]
+    kind: default
+    symbol: sklearn.cluster.KMeans
+    change: "KMeans runs one initialisation instead of ten."
+    trigger: "KMeans without n_init, on data where one start finds a worse solution."
+    code: |
+      from sklearn.cluster import KMeans
+      from sklearn.datasets import make_blobs
+
+      X, _ = make_blobs(n_samples=300, centers=8, random_state=0)
+      model = KMeans(n_clusters=8, random_state=0).fit(X)
+      result = model.inertia_
+    flag: "model = KMeans(n_clusters=8, random_state=0).fit(X)"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.4.2/sklearn/cluster/_kmeans.py#L1264-L1265
+      quote: "Default value for `n_init` changed to `'auto'`"
+
+  - id: sk-tree-value-fraction
+    status: selected
+    library: scikit-learn
+    old: "1.3.2"
+    new: "1.4.2"
+    python: "3.11"
+    extra: ["numpy==1.26.4", "scipy==1.12.0"]
+    kind: semantics
+    symbol: sklearn.tree.DecisionTreeClassifier.tree_
+    change: "tree_.value holds class fractions instead of sample counts."
+    trigger: "tree_.value is read from a fitted decision tree."
+    code: |
+      from sklearn.datasets import load_iris
+      from sklearn.tree import DecisionTreeClassifier
+
+      X, y = load_iris(return_X_y=True)
+      model = DecisionTreeClassifier(random_state=0).fit(X, y)
+      result = model.tree_.value[0]
+    flag: "result = model.tree_.value[0]"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.4.rst#L35-L38
+      quote: "changed from a weighted absolute count of number of samples to a weighted fraction"
+
+  - id: sk-pca-sign
+    status: selected
+    library: scikit-learn
+    old: "1.4.2"
+    new: "1.5.2"
+    python: "3.12"
+    extra: ["numpy==1.26.4", "scipy==1.14.1"]
+    kind: semantics
+    symbol: sklearn.decomposition.PCA
+    change: "Component signs can flip."
+    trigger: "The sign of components_ or of transformed values is used."
+    code: |
+      from sklearn.datasets import load_iris
+      from sklearn.decomposition import PCA
+
+      X, _ = load_iris(return_X_y=True)
+      result = PCA().fit(X).components_
+    flag: "result = PCA().fit(X).components_"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.5.rst#L176-L181
+      quote: "now set the sign of the `components_` attribute based on the component values"
+
+  - id: sk-lda-covariance
+    status: selected
+    library: scikit-learn
+    old: "1.8.0"
+    new: "1.9.1"
+    python: "3.12"
+    extra: ["numpy==2.5.5", "scipy==1.18.1"]
+    kind: semantics
+    symbol: sklearn.discriminant_analysis.LinearDiscriminantAnalysis
+    change: "Predicted probabilities change because the covariance is scaled differently."
+    trigger: "LinearDiscriminantAnalysis with solver=\"svd\" (the default)."
+    code: |
+      from sklearn.datasets import load_iris
+      from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+      X, y = load_iris(return_X_y=True)
+      model = LinearDiscriminantAnalysis().fit(X, y)
+      result = model.predict_proba(X[70:71])
+    flag: "model = LinearDiscriminantAnalysis().fit(X, y)"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.9.rst#L97-L100
+      quote: "The normalization for `solver=\"svd\"` is changed to `1/n_samples`"
+
+  - id: sk-hgb-categorical-default
+    status: selected
+    library: scikit-learn
+    old: "1.5.2"
+    new: "1.6.1"
+    python: "3.12"
+    extra: ["numpy==2.2.6", "scipy==1.14.1", "pandas==2.2.3"]
+    kind: default
+    symbol: sklearn.ensemble.HistGradientBoostingRegressor
+    change: "pandas category columns are treated as categories, not numbers."
+    trigger: "Input has a pandas category column with numeric categories, and categorical_features is not set."
+    code: |
+      import numpy as np
+      import pandas as pd
+      from sklearn.ensemble import HistGradientBoostingRegressor
+
+      code = np.tile(np.arange(6), 50)
+      X = pd.DataFrame({"code": pd.Categorical(code)})
+      y = np.array([0.0, 5.0, 1.0, 9.0, 2.0, 7.0])[code]
+      model = HistGradientBoostingRegressor(max_iter=1, max_leaf_nodes=2).fit(X, y)
+      result = model.predict(X[:6])
+    flag: "model = HistGradientBoostingRegressor(max_iter=1, max_leaf_nodes=2).fit(X, y)"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.6.1/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py#L1525-L1526
+      quote: "The default value changed from `None` to `\"from_dtype\"`"
+
+  - id: sk-log-loss-eps
+    status: selected
+    library: scikit-learn
+    old: "1.1.3"
+    new: "1.2.2"
+    python: "3.10"
+    extra: ["numpy==1.23.5", "scipy==1.10.1"]
+    kind: default
+    symbol: sklearn.metrics.log_loss
+    change: "Confident wrong predictions get a different penalty."
+    trigger: "log_loss without eps, with a predicted probability of exactly 0 or 1 for the wrong class."
+    code: |
+      from sklearn.metrics import log_loss
+
+      result = log_loss([0, 1], [1.0, 0.0])
+    flag: "result = log_loss([0, 1], [1.0, 0.0])"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.2.rst#L304-L305
+      quote: "from `1e-15` to `\"auto\"`"
+
+  - id: pd-value-counts-name
+    status: reserve
+    library: pandas
+    old: "1.5.3"
+    new: "2.0.3"
+    python: "3.10"
+    extra: ["numpy==1.26.4"]
+    kind: labels
+    symbol: pandas.Series.value_counts
+    change: "The result is named count, so reset_index gives different column names."
+    trigger: "value_counts followed by use of the result's name or reset_index columns."
+    code: |
+      import pandas as pd
+
+      animals = pd.Series(["elk", "elk", "owl"], name="animal")
+      result = animals.value_counts().reset_index().columns.tolist()
+    flag: "result = animals.value_counts().reset_index().columns.tolist()"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v2.0.0.rst#L493-L494
+      quote: "Now, the result name will be ``'count'``"
+
+  - id: pd-np-sum-axis
+    status: reserve
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: semantics
+    symbol: numpy.sum
+    change: "np.sum(df) gives one total instead of one per column."
+    trigger: "np.sum on a DataFrame without axis."
+    code: |
+      import numpy as np
+      import pandas as pd
+
+      df = pd.DataFrame({"a": [1, 2], "b": [3, 4]})
+      result = np.sum(df)
+    flag: "result = np.sum(df)"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L1139-L1139
+      quote: "passing ``axis=None`` will now reduce over both axes"
+
+  - id: pd-day-offset-dst
+    status: reserve
+    library: pandas
+    old: "2.3.3"
+    new: "3.0.6"
+    python: "3.12"
+    extra: ["numpy==2.5.5"]
+    kind: semantics
+    symbol: pandas.offsets.Day
+    change: "Adding a day keeps the clock time across daylight saving changes."
+    trigger: "Day offset added to a timezone-aware time across a clock change."
+    code: |
+      import pandas as pd
+
+      start = pd.Timestamp("2025-03-08 08:00", tz="US/Eastern")
+      result = str(start + pd.offsets.Day(1))
+    flag: "result = str(start + pd.offsets.Day(1))"
+    source:
+      url: https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.0.0.rst#L726-L728
+      quote: "behaves as a calendar-day, preserving time-of-day across DST transitions"
+
+  - id: np-unique-inverse-shape
+    status: reserve
+    library: numpy
+    old: "1.26.4"
+    new: "2.0.2"
+    python: "3.12"
+    extra: []
+    kind: shape
+    symbol: numpy.unique
+    change: "The inverse has the input's shape instead of being flat."
+    trigger: "unique with return_inverse=True on an input with more than one dimension, axis=None."
+    code: |
+      import numpy as np
+
+      grid = np.array([[1, 2], [2, 1]])
+      _, result = np.unique(grid, return_inverse=True)
+    flag: "_, result = np.unique(grid, return_inverse=True)"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.0.0-notes.rst#L1486-L1489
+      quote: "the ``unique_inverse`` output is now shaped such that the input can be reconstructed"
+
+  - id: np-pad-wrap
+    status: reserve
+    library: numpy
+    old: "1.24.4"
+    new: "1.25.2"
+    python: "3.11"
+    extra: []
+    kind: semantics
+    symbol: numpy.pad
+    change: "Wrapped padding differs when it is longer than the array."
+    trigger: "pad with mode=\"wrap\" and a pad width larger than the array."
+    code: |
+      import numpy as np
+
+      result = np.pad(np.array([1, 2, 3]), (4, 5), mode="wrap")
+    flag: "result = np.pad(np.array([1, 2, 3]), (4, 5), mode=\"wrap\")"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/1.25.0-notes.rst#L239-L244
+      quote: "different results when the padding size is larger than initial array"
+
+  - id: np-floor-int
+    status: reserve
+    library: numpy
+    old: "2.0.2"
+    new: "2.1.3"
+    python: "3.12"
+    extra: []
+    kind: dtype
+    symbol: numpy.floor
+    change: "floor, ceil and trunc keep integer input as integers."
+    trigger: "floor, ceil or trunc on an integer array."
+    code: |
+      import numpy as np
+
+      result = np.floor(np.array([1, 2]))
+    flag: "result = np.floor(np.array([1, 2]))"
+    source:
+      url: https://github.com/numpy/numpy/blob/v2.5.5/doc/source/release/2.1.0-notes.rst#L312-L313
+      quote: "won't perform casting to a floating dtype for integer and boolean dtype input arrays"
+
+  - id: sk-lrcv-attributes
+    status: reserve
+    library: scikit-learn
+    old: "1.9.1"
+    new: "1.10.0"
+    python: "3.12"
+    extra: ["numpy==2.5.5", "scipy==1.18.1"]
+    kind: default
+    symbol: sklearn.linear_model.LogisticRegressionCV
+    change: "Fitted attributes such as C_ change type and shape."
+    trigger: "C_, l1_ratio_, coefs_paths_, scores_ or n_iter_ is read, without use_legacy_attributes."
+    code: |
+      from sklearn.datasets import load_iris
+      from sklearn.linear_model import LogisticRegressionCV
+
+      X, y = load_iris(return_X_y=True)
+      model = LogisticRegressionCV(Cs=3, max_iter=1000).fit(X, y)
+      result = model.C_
+    flag: "model = LogisticRegressionCV(Cs=3, max_iter=1000).fit(X, y)"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.10.rst#L700-L703
+      quote: "The default value changed from `True` to `False`"
+
+  - id: sk-quantile-transformer
+    status: reserve
+    library: scikit-learn
+    old: "1.9.1"
+    new: "1.10.0"
+    python: "3.12"
+    extra: ["numpy==2.5.5", "scipy==1.18.1"]
+    kind: semantics
+    symbol: sklearn.preprocessing.QuantileTransformer
+    change: "Quantiles are estimated differently."
+    trigger: "QuantileTransformer fitted on dense data."
+    code: |
+      import numpy as np
+      from sklearn.preprocessing import QuantileTransformer
+
+      X = np.array([[1.0], [2.0], [4.0], [9.0]])
+      result = QuantileTransformer(n_quantiles=3).fit(X).quantiles_
+    flag: "result = QuantileTransformer(n_quantiles=3).fit(X).quantiles_"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.10.rst#L29-L31
+      quote: "now estimate quantiles with the `averaged_inverted_cdf` method"
+
+  - id: sk-gradient-boosting-impurity
+    status: reserve
+    library: scikit-learn
+    old: "1.8.0"
+    new: "1.9.1"
+    python: "3.12"
+    extra: ["numpy==2.5.5", "scipy==1.18.1"]
+    kind: semantics
+    symbol: sklearn.ensemble.GradientBoostingRegressor
+    change: "Some trees differ because impurity was scaled wrongly before."
+    trigger: "Gradient boosting with the default criterion."
+    code: |
+      from sklearn.datasets import load_diabetes
+      from sklearn.ensemble import GradientBoostingRegressor
+
+      X, y = load_diabetes(return_X_y=True)
+      model = GradientBoostingRegressor(random_state=0).fit(X, y)
+      result = model.predict(X[:3])
+    flag: "model = GradientBoostingRegressor(random_state=0).fit(X, y)"
+    source:
+      url: https://github.com/scikit-learn/scikit-learn/blob/1.10.0/doc/whats_new/v1.9.rst#L487-L491
+      quote: "were computing impurity values with an incorrect scaling"
