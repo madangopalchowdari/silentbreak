@@ -28,6 +28,12 @@ NumPy 2.0 [changed this](https://github.com/numpy/numpy/blob/v2.5.5/doc/source/r
 - [Existing tools on the 20 cases](docs/research/tool-results.md): none caught under our rule
 - [The changes in real code](docs/research/real-code.md): 11 of 20 confirmed
 
+## Contributing
+
+Contributions are welcome, above all corrections and new examples of silent
+changes. There is no tool to write code for yet. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) for the steps and rules.
+
 ## Licence
 
 Code and documentation: [Apache-2.0](LICENSE). Case data in
