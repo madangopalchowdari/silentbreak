@@ -1,0 +1,1039 @@
+{
+ "date": "2026-12-22",
+ "system": "Darwin 27.3.0 arm64",
+ "runs_per_version": 5,
+ "cases": [
+  {
+   "id": "pd-cow-column-write",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "2.3.3",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==2.3.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     99,
+     2,
+     3
+    ],
+    "warnings": []
+   },
+   "new": {
+    "version": "3.0.6",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.0.6",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     1,
+     2,
+     3
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-string-dtype-check",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "2.3.3",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==2.3.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     "name"
+    ],
+    "warnings": []
+   },
+   "new": {
+    "version": "3.0.6",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.0.6",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-datetime-to-int",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "2.3.3",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==2.3.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     1711107360000000000
+    ],
+    "warnings": []
+   },
+   "new": {
+    "version": "3.0.6",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.0.6",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     1711107360000000
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-groupby-observed",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "2.3.3",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==2.3.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "pandas.Series",
+     "name": "value",
+     "dtype": "int64",
+     "index": [
+      "a",
+      "b"
+     ],
+     "values": [
+      3,
+      0
+     ]
+    },
+    "warnings": [
+     {
+      "category": "FutureWarning",
+      "message": "The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.",
+      "line": 5
+     }
+    ]
+   },
+   "new": {
+    "version": "3.0.6",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.0.6",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "pandas.Series",
+     "name": "value",
+     "dtype": "int64",
+     "index": [
+      "a"
+     ],
+     "values": [
+      3
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-read-csv-none",
+   "python": "3.10",
+   "verdict": "pass",
+   "old": {
+    "version": "1.5.3",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==1.5.3",
+     "python-dateutil==3.0.0",
+     "pytz==2026.6",
+     "six==1.17.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": 0,
+    "warnings": []
+   },
+   "new": {
+    "version": "2.0.3",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==2.0.3",
+     "python-dateutil==3.0.0",
+     "pytz==2026.6",
+     "six==1.17.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": 1,
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-merge-inner-order",
+   "python": "3.11",
+   "verdict": "pass",
+   "old": {
+    "version": "2.1.4",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==2.1.4",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     1,
+     1,
+     2
+    ],
+    "warnings": []
+   },
+   "new": {
+    "version": "2.2.3",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==2.2.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     1,
+     2,
+     1
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-get-dummies-bool",
+   "python": "3.10",
+   "verdict": "pass",
+   "old": {
+    "version": "1.5.3",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==1.5.3",
+     "python-dateutil==3.0.0",
+     "pytz==2026.6",
+     "six==1.17.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "pandas.DataFrame",
+     "columns": [
+      "a",
+      "b"
+     ],
+     "dtypes": [
+      "uint8",
+      "uint8"
+     ],
+     "index": [
+      0,
+      1
+     ],
+     "values": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "2.0.3",
+    "packages": [
+     "numpy==1.26.4",
+     "pandas==2.0.3",
+     "python-dateutil==3.0.0",
+     "pytz==2026.6",
+     "six==1.17.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "pandas.DataFrame",
+     "columns": [
+      "a",
+      "b"
+     ],
+     "dtypes": [
+      "bool",
+      "bool"
+     ],
+     "index": [
+      0,
+      1
+     ],
+     "values": [
+      [
+       true,
+       false
+      ],
+      [
+       false,
+       true
+      ]
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "pd-read-csv-category",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "3.0.6",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.0.6",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     "02139",
+     "10001"
+    ],
+    "warnings": []
+   },
+   "new": {
+    "version": "3.1.2",
+    "packages": [
+     "numpy==2.5.5",
+     "pandas==3.1.2",
+     "python-dateutil==4.0.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": [
+     2139,
+     10001
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-float32-scalar-promotion",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.26.4",
+    "packages": [
+     "numpy==1.26.4"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float32",
+     "shape": [
+      2
+     ],
+     "values": [
+      0.5,
+      1.0
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "2.0.2",
+    "packages": [
+     "numpy==2.0.2"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      2
+     ],
+     "values": [
+      0.5,
+      1.0
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-string-to-bool",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.26.4",
+    "packages": [
+     "numpy==1.26.4"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "bool",
+     "shape": [
+      2
+     ],
+     "values": [
+      false,
+      true
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "2.0.2",
+    "packages": [
+     "numpy==2.0.2"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "bool",
+     "shape": [
+      2
+     ],
+     "values": [
+      true,
+      true
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-solve-batched",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.26.4",
+    "packages": [
+     "numpy==1.26.4"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      2,
+      2
+     ],
+     "values": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.5,
+       2.0
+      ]
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "2.0.2",
+    "packages": [
+     "numpy==2.0.2"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      2,
+      2,
+      2
+     ],
+     "values": [
+      [
+       [
+        1.0,
+        2.0
+       ],
+       [
+        3.0,
+        4.0
+       ]
+      ],
+      [
+       [
+        0.5,
+        1.0
+       ],
+       [
+        1.5,
+        2.0
+       ]
+      ]
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-eig-complex",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "2.4.6",
+    "packages": [
+     "numpy==2.4.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      2
+     ],
+     "values": [
+      2.0,
+      3.0
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "2.5.5",
+    "packages": [
+     "numpy==2.5.5"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "complex128",
+     "shape": [
+      2
+     ],
+     "values": [
+      {
+       "type": "builtins.complex",
+       "real": 2.0,
+       "imag": 0.0
+      },
+      {
+       "type": "builtins.complex",
+       "real": 3.0,
+       "imag": 0.0
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-clip-nan",
+   "python": "3.11",
+   "verdict": "pass",
+   "old": {
+    "version": "1.24.4",
+    "packages": [
+     "numpy==1.24.4"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      3
+     ],
+     "values": [
+      1.0,
+      2.0,
+      2.0
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "1.25.2",
+    "packages": [
+     "numpy==1.25.2"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      3
+     ],
+     "values": [
+      NaN,
+      NaN,
+      NaN
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "np-genfromtxt-str",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.26.4",
+    "packages": [
+     "numpy==1.26.4"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "|S1",
+     "shape": [
+      2
+     ],
+     "values": [
+      {
+       "type": "builtins.bytes",
+       "text": "b'a'"
+      },
+      {
+       "type": "builtins.bytes",
+       "text": "b'b'"
+      }
+     ]
+    },
+    "warnings": [
+     {
+      "category": "VisibleDeprecationWarning",
+      "message": "Reading unicode strings without specifying the encoding argument is deprecated. Set the encoding, use None for the system default.",
+      "line": 5
+     }
+    ]
+   },
+   "new": {
+    "version": "2.0.2",
+    "packages": [
+     "numpy==2.0.2"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "<U1",
+     "shape": [
+      2
+     ],
+     "values": [
+      "a",
+      "b"
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-kmeans-n-init",
+   "python": "3.11",
+   "verdict": "pass",
+   "old": {
+    "version": "1.3.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.3.2",
+     "scipy==1.12.0",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": 503.7941920366042,
+    "warnings": [
+     {
+      "category": "FutureWarning",
+      "message": "The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning",
+      "line": null
+     }
+    ]
+   },
+   "new": {
+    "version": "1.4.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.4.2",
+     "scipy==1.12.0",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": 504.1933763281304,
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-tree-value-fraction",
+   "python": "3.11",
+   "verdict": "pass",
+   "old": {
+    "version": "1.3.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.3.2",
+     "scipy==1.12.0",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      1,
+      3
+     ],
+     "values": [
+      [
+       50.0,
+       50.0,
+       50.0
+      ]
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "1.4.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.4.2",
+     "scipy==1.12.0",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      1,
+      3
+     ],
+     "values": [
+      [
+       0.3333333333333333,
+       0.3333333333333333,
+       0.3333333333333333
+      ]
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-pca-sign",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.4.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.4.2",
+     "scipy==1.14.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      4,
+      4
+     ],
+     "values": [
+      [
+       0.3613865917853686,
+       -0.08452251406456868,
+       0.8566706059498351,
+       0.35828919715155066
+      ],
+      [
+       0.6565887712868425,
+       0.7301614347850263,
+       -0.173372662795857,
+       -0.07548101991746371
+      ],
+      [
+       -0.5820298513060652,
+       0.5979108301000858,
+       0.07623607582096302,
+       0.5458314320200758
+      ],
+      [
+       -0.31548719290397553,
+       0.3197231036661292,
+       0.47983898699463434,
+       -0.7536574252640453
+      ]
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "1.5.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.26.4",
+     "scikit-learn==1.5.2",
+     "scipy==1.14.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      4,
+      4
+     ],
+     "values": [
+      [
+       0.36138659178536586,
+       -0.08452251406457367,
+       0.8566706059498354,
+       0.3582891971515518
+      ],
+      [
+       0.6565887712868398,
+       0.7301614347850306,
+       -0.17337266279585362,
+       -0.07548101991745389
+      ],
+      [
+       -0.5820298513060477,
+       0.5979108301000554,
+       0.07623607582092999,
+       0.5458314320201321
+      ],
+      [
+       0.3154871929040154,
+       -0.3197231036661757,
+       -0.47983898699464056,
+       0.7536574252640051
+      ]
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-lda-covariance",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.8.0",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==2.5.5",
+     "scikit-learn==1.8.0",
+     "scipy==1.18.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      1,
+      3
+     ],
+     "values": [
+      [
+       7.40811758162488e-28,
+       0.25322822473818296,
+       0.746771775261817
+      ]
+     ]
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "1.9.1",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "narwhals==2.31.0",
+     "numpy==2.5.5",
+     "scikit-learn==1.9.1",
+     "scipy==1.18.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      1,
+      3
+     ],
+     "values": [
+      [
+       2.0942270071288456e-28,
+       0.24907733395274953,
+       0.7509226660472504
+      ]
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-hgb-categorical-default",
+   "python": "3.12",
+   "verdict": "pass",
+   "old": {
+    "version": "1.5.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==2.2.6",
+     "pandas==2.2.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "scikit-learn==1.5.2",
+     "scipy==1.14.1",
+     "threadpoolctl==3.8.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      6
+     ],
+     "values": [
+      3.8,
+      3.8,
+      3.8,
+      4.2,
+      4.2,
+      4.2
+     ]
+    },
+    "warnings": [
+     {
+      "category": "FutureWarning",
+      "message": "The categorical_features parameter will change to 'from_dtype' in v1.6. The 'from_dtype' option automatically treats categorical dtypes in a DataFrame as categorical features.",
+      "line": null
+     }
+    ]
+   },
+   "new": {
+    "version": "1.6.1",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==2.2.6",
+     "pandas==2.2.3",
+     "python-dateutil==4.0.0",
+     "pytz==2026.6",
+     "scikit-learn==1.6.1",
+     "scipy==1.14.1",
+     "threadpoolctl==3.8.0",
+     "tzdata==2026.6"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.ndarray",
+     "dtype": "float64",
+     "shape": [
+      6
+     ],
+     "values": [
+      3.7,
+      4.3,
+      3.7,
+      4.3,
+      3.7,
+      4.3
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "sk-log-loss-eps",
+   "python": "3.10",
+   "verdict": "pass",
+   "old": {
+    "version": "1.1.3",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.23.5",
+     "scikit-learn==1.1.3",
+     "scipy==1.10.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.float64",
+     "value": 34.53917619362578
+    },
+    "warnings": []
+   },
+   "new": {
+    "version": "1.2.2",
+    "packages": [
+     "cloudpickle==3.1.3",
+     "joblib==1.6.0",
+     "numpy==1.23.5",
+     "scikit-learn==1.2.2",
+     "scipy==1.10.1",
+     "threadpoolctl==3.8.0"
+    ],
+    "stable": true,
+    "result": {
+     "type": "numpy.float64",
+     "value": 36.04365338911715
+    },
+    "warnings": []
+   }
+  }
+ ]
+}

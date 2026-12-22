@@ -2,8 +2,9 @@
 
 Phase 0, step 2. Written 2026-12-22, before running any tool on these cases.
 
-The 20 cases and 9 reserves are in [cases.yaml](cases.yaml). None has been
-reproduced yet. The `change` text says what the official source leads us to
+The 20 cases and 9 reserves are in [cases.yaml](cases.yaml). They were chosen
+before being reproduced; see [reproduction.md](reproduction.md) for the results.
+The `change` text says what the official source leads us to
 expect, not what we measured.
 
 ## What counts as a case

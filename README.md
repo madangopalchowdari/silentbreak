@@ -24,6 +24,7 @@ NumPy 2.0 [changed this](https://github.com/numpy/numpy/blob/v2.5.5/doc/source/r
 - [Existing tools review](docs/research/tool-review.md)
 - [How the 20 test cases were chosen](docs/research/case-selection.md)
 - [The cases](docs/research/cases.yaml)
+- [Reproduction results](docs/research/reproduction.md): all 20 cases confirmed
 
 ## Licence
 
