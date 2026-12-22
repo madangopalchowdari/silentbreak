@@ -1,0 +1,313 @@
+# Phase 0, step 5: public code that uses the changed behaviours. Read real-code.md first.
+# Being listed means a line matches a case. It does not mean the project has a bug:
+# many pin an older library, and none was run or contacted.
+# `lines`: lines to check at that commit. The first is the one that matches the case.
+# `requires`: what the project asks for at that commit, or null if none was found.
+# `pattern`: our own reduced snippet of the same shape, run on the case's two versions.
+# Quoted lines remain under their projects' licences.
+usages:
+  - case: pd-cow-column-write
+    status: confirmed
+    repo: ESIPFed/LakePy
+    commit: 39dafc23f38fbf984538511b04d6493b8b0819ff
+    path: lakepy/main.py
+    lines:
+      444: data["diff"].iloc[0] = 0
+      446: "plot_acf(x = data['diff'], lags = lags, title = 'Autocorrelation for {}, Median Time Interval: {}'.format("
+    requires: {file: setup.py, line: "'pandas',"}
+    why: "The first difference should become 0. On pandas 3 it stays missing, and the column is then passed to the autocorrelation plot."
+    pattern: |
+      import pandas as pd
+
+      data = pd.DataFrame({"level": [1.0, 2.0, 4.0]})
+      data["diff"] = data.diff()
+      data["diff"].iloc[0] = 0
+      result = data["diff"].tolist()
+
+  - case: pd-cow-column-write
+    status: confirmed
+    repo: gt-scheduler/crawler
+    commit: f7079cb50b7094d63e1f24c07fd8f237767dff2d
+    path: src/Parse.py
+    lines:
+      73: block['finalTime'].iloc[0] = block['finalTime'].iloc[1]
+      74: return block
+    requires: {file: requirements.txt, line: "pandas==1.4.3"}
+    why: "The first row's exam time is copied from the second row. On pandas 3 the first row keeps its old value."
+
+  - case: pd-string-dtype-check
+    status: confirmed
+    repo: facebookresearch/DCPerf
+    commit: 5e9f6ee744a1a761f8d37aabcd2a596c0ba94544
+    path: perfpub/utils.py
+    lines:
+      205: "if series.dtype == object:"
+      206: series = series.astype(str).str.replace(",", "", regex=False)
+      207: return pd.to_numeric(series, errors="coerce").dropna()
+      271: df = pd.read_csv(path)
+      278: stats = _summarize_numeric_series(df[col])
+    requires: null
+    why: "Commas are removed only from object columns. On pandas 3 text columns are str, so values such as 1,234 are dropped from the summary."
+    pattern: |
+      import io
+      import pandas as pd
+
+      series = pd.read_csv(io.StringIO('v\n"1,234"\n"2,345"\n'))["v"]
+      if series.dtype == object:
+          series = series.astype(str).str.replace(",", "", regex=False)
+      result = pd.to_numeric(series, errors="coerce").dropna().tolist()
+
+  - case: pd-datetime-to-int
+    status: confirmed
+    repo: changyanchuan/SARN
+    commit: f4c9198765169f5ae0d0a08464659ff610d90ad6
+    path: utils/traj_preprocess_tdrive.py
+    lines:
+      30: df['ts'] = pd.to_datetime(df.datetime).astype('int64') // 10**9
+      31: df['xyt'] = df[['ts','lon','lat']].apply(tuple, axis = 1)
+    requires: {file: requirements.txt, line: "pandas==1.2.3"}
+    why: "Dividing by 10**9 assumes nanoseconds. On pandas 3 the timestamps come out 1,000 times too small."
+    pattern: |
+      import io
+      import pandas as pd
+
+      df = pd.read_csv(io.StringIO("datetime\n2008-02-02 15:36:08\n"))
+      result = (pd.to_datetime(df.datetime).astype("int64") // 10**9).tolist()
+
+  - case: pd-datetime-to-int
+    status: confirmed
+    repo: PavelDemyanov/EUCtelemetry
+    commit: 20846b788cb7bf3b6596e37f4d6ff86505beaf3e
+    path: utils/csv_processor.py
+    lines:
+      669: df['timestamp'] = pd.to_datetime(df['datetime_str'], format='%Y-%m-%d %H:%M:%S.%f').astype('int64') // 10**9
+      681: "'timestamp': df['timestamp'],"
+    requires: {file: pyproject.toml, line: '"pandas>=2.2.3",'}
+    why: "Same assumption, in the branch for files over 20 MB. The requirement allows pandas 3. If a large file also has gaps, a later fillna(method=...) call would raise an error instead."
+
+  - case: pd-read-csv-none
+    status: confirmed
+    repo: bharani303/durga_project
+    commit: 511029d9a5b79293f38c0480d405d681765e573c
+    path: app.py
+    lines:
+      150: df_train = pd.read_csv(TRAIN_CSV)
+      69: d["MasVnrType"] = d["MasVnrType"].fillna(d["MasVnrType"].mode()[0])
+    requires: {file: requirements.txt, line: "pandas==2.2.3"}
+    why: "In this data the text None means no veneer. Since pandas 2.0 it is read as missing, then filled with the most common type. The project pins a version after the change."
+    pattern: |
+      import io
+      import pandas as pd
+
+      col = pd.read_csv(io.StringIO("v\nNone\nNone\nNone\nBrkFace\nBrkFace\nStone\n"))["v"]
+      result = col.fillna(col.mode()[0]).tolist()
+
+  - case: pd-read-csv-none
+    status: confirmed
+    repo: fahim-ysr/house-sales-price-prediction
+    commit: aea62dce1eac223ee2aa6537a7715a0834511f1f
+    path: script.py
+    lines:
+      26: train_df = pd.read_csv(train_file)
+      66: df['MasVnrType'] = df['MasVnrType'].fillna(train_df['MasVnrType'].mode()[0])
+    requires: null
+    why: "Same column and same fill as above. The column is then encoded and used to train the models."
+
+  - case: pd-get-dummies-bool
+    status: confirmed
+    repo: IMSY-DKFZ/self-distilled-swin
+    commit: 58de09b497dfe6ad178c94f5607a9f0f7998a76a
+    path: parse.py
+    lines:
+      187: final_df = pd.get_dummies(final_df, columns=["phase"], prefix=["p"])
+      210: final_df.to_csv(os.path.join(dataframes_folder, "CholecT45.csv"), index=False)
+    requires: {file: requirements.txt, line: "pandas #==2.1.0"}
+    why: "The saved file has True and False where it used to have 1 and 0."
+    pattern: |
+      import pandas as pd
+
+      df = pd.DataFrame({"frame": [1, 2], "phase": [0, 1]})
+      result = pd.get_dummies(df, columns=["phase"], prefix=["p"]).to_csv(index=False)
+
+  - case: pd-get-dummies-bool
+    status: confirmed
+    repo: wenshuoguo/robust-fairness-code
+    commit: 74f6cb7011bcc70de7d52fc9c445a6af8b14d64b
+    path: data.py
+    lines:
+      21: df = pd.get_dummies(df, columns=['AGE_BUCKETS'])
+      39: df.to_csv(path_or_buf=os.path.join(output_dir, "credit_default_processed.csv"), index=False)
+    requires: null
+    why: "Same effect on a saved dataset."
+
+  - case: np-string-to-bool
+    status: confirmed
+    repo: medunigraz/pyCEPS
+    commit: 4c96cbe4bd7c48dcbe6297b1045e4305a3e85bf1
+    path: pyceps/fileio/cartoio.py
+    lines:
+      238: verts_attr[i, :] = np.array(line.split('=')[1].split()
+      239: ").astype(bool)"
+      328: values=np.expand_dims(verts_attr[:, i], axis=1),
+    requires: {file: requirements.txt, line: "numpy >=1.22.4, <2.0.0; python_version>='3.9'"}
+    why: "Text flags from a file become booleans. On NumPy 2 every flag is true, including 0. The project excludes NumPy 2 for now."
+    pattern: |
+      import numpy as np
+
+      line = "0 = 0 1 0"
+      result = np.array(line.split("=")[1].split()).astype(bool).tolist()
+
+  - case: np-clip-nan
+    status: confirmed
+    repo: labstructbioinf/lbs-tools
+    commit: 40cc1b292f89cc84064ad61e92fe566d37725b4c
+    path: lbs/md/tools.py
+    lines:
+      67: box_wall = np.clip(box_wall, a_min=5, a_max=np.nan).astype(np.float16)
+      69: return box_size
+    requires: null
+    why: "NaN is used to mean no upper limit. Since NumPy 1.25 the returned box size is NaN."
+    pattern: |
+      import numpy as np
+
+      box_wall = np.array([[1.0, 50.0]]).max() / 10 * 1.5
+      result = float(np.clip(box_wall, a_min=5, a_max=np.nan).astype(np.float16))
+
+  - case: np-eig-complex
+    status: confirmed
+    repo: allentran/pca-magic
+    commit: 7eef1c02194c718c10fb7e33aa31eafca3b8fa74
+    path: ppca/_ppca.py
+    lines:
+      98: vals, vecs = np.linalg.eig(np.cov(np.dot(data, C).T))
+      103: C = np.dot(C, vecs)
+      117: return np.dot(data, self.C)
+    requires: {file: requirements.txt, line: "numpy>=1.13.3"}
+    why: "A covariance matrix has real eigenvalues. On NumPy 2.5 the transformed data becomes complex anyway."
+    pattern: |
+      import numpy as np
+
+      cov = np.cov(np.array([[1.0, 2, 3, 5], [2, 1, 4, 3], [0, 1, 0, 2]]))
+      vals, vecs = np.linalg.eig(cov)
+      result = str(np.dot(np.ones((2, 3)), vecs[:, np.flipud(np.argsort(vals))]).dtype)
+
+  - case: sk-tree-value-fraction
+    status: confirmed
+    repo: amphibian-dev/toad
+    commit: 4317ecef972d68b82db15a17ed0c031cf10fdcca
+    path: toad/commands/tree/tree.py
+    lines:
+      36: bad_rate = tree_.value[node][0,1] / sample
+      40: "out.write('bad rate: {:.2%}\\n'.format(bad_rate))"
+      46: "if bad_rate > high_light:"
+    requires: {file: requirements.txt, line: "scikit-learn >= 0.21"}
+    why: "The value is divided by the sample count to get a rate. Since scikit-learn 1.4 it is already a rate, so the reported rate is far too small."
+    pattern: |
+      import numpy as np
+      from sklearn.tree import DecisionTreeClassifier
+
+      X = np.arange(100).reshape(-1, 1)
+      y = (np.arange(100) >= 60).astype(int)
+      tree_ = DecisionTreeClassifier(random_state=0).fit(X, y).tree_
+      result = [float(tree_.value[n][0, 1] / tree_.n_node_samples[n]) for n in range(tree_.node_count)]
+
+  - case: sk-tree-value-fraction
+    status: confirmed
+    repo: tuupke/2IMW15-WIDM
+    commit: 5504533483f2d04e5a6a353bd3b560a670d09692
+    path: decisiontree.py
+    lines:
+      20: "if min(clf.tree_.value[currentNode][0][0], clf.tree_.value[currentNode][0][1]) < prune:"
+      138: prune = 10
+    requires: null
+    why: "Counts are compared with 10. Fractions are always below 10, so the walk stops at the first node."
+
+  - case: sk-lda-covariance
+    status: confirmed
+    repo: LibEMG/libemg
+    commit: c9b0bdc5ceadb2b36bcb2f006877e5ba1b4b974b
+    path: libemg/_discrete_models/MVLDA.py
+    lines:
+      37: self.model = LinearDiscriminantAnalysis()
+      89: frame_probas = self.model.predict_proba(s)
+      92: sample_proba = np.mean(frame_probas, axis=0)
+    requires: {file: requirements.txt, line: "scikit-learn"}
+    why: "Default solver, and the predicted probabilities are averaged and returned. They shift slightly on scikit-learn 1.9."
+    pattern: |
+      import numpy as np
+      from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+      rng = np.random.RandomState(0)
+      X = np.vstack([rng.randn(10, 2), rng.randn(10, 2) + 1.5])
+      y = np.repeat([0, 1], 10)
+      model = LinearDiscriminantAnalysis().fit(X, y)
+      result = np.mean(model.predict_proba(X[:5]), axis=0).tolist()
+
+  - case: sk-log-loss-eps
+    status: confirmed
+    repo: LabeliaLabs/distributed-learning-contributivity
+    commit: 170ed8a660f7d7b4972c140f27782e085c4d63db
+    path: mplc/models.py
+    lines:
+      49: "loss = log_loss(y_eval, self.predict(x_eval))  # mimic keras model evaluation"
+      51: model_evaluation = [loss, accuracy]
+    requires: {file: setup.py, line: "'scikit-learn==0.23.2',"}
+    why: "Predicted labels are passed as probabilities, so each mistake is a probability of exactly 0 or 1. The size of that penalty changed."
+    pattern: |
+      from sklearn.metrics import log_loss
+
+      result = float(log_loss([0, 1, 1, 0], [0, 1, 0, 0]))
+
+  - case: sk-log-loss-eps
+    status: confirmed
+    repo: Hongwei-Z/Federated-Random-Forest
+    commit: 3f40348eecbc12fbb8712cd31814864dd4c516eb
+    path: client1.py
+    lines:
+      37: loss = log_loss(y_test, y_pred, labels=[0, 1])
+      36: y_pred = model.predict(X_test)
+    requires: {file: requirements.txt, line: "scikit-learn>=1.3.2"}
+    why: "Same pattern. The project already requires a version after the change."
+
+  # Possible: the trigger may be met, but the code alone does not show a changed result.
+  - case: np-float32-scalar-promotion
+    status: possible
+    repo: shinseung428/gan_numpy
+    commit: 5a50ba913496ab6a5da0392cbc49646de2b0078b
+    path: gan.py
+    lines:
+      25: self.g_W0 = np.random.randn(100,128).astype(np.float32) * np.sqrt(2.0/(100))
+    requires: null
+    why: "The array does become float64, but the visible effect is rounding in weights that start random."
+
+  - case: np-genfromtxt-str
+    status: possible
+    repo: AruniRC/resnet-face-pytorch
+    commit: 97aafd010a06649ef3ca4ef7f16a2bde389791ed
+    path: utils.py
+    lines:
+      53: data_1 = np.genfromtxt(log_path, dtype=None)
+      54: class_names = [x[0] for x in data_1]
+    requires: {file: environment.yml, line: "- numpy"}
+    why: "The names would change from bytes to str, but nothing in the repository calls this function."
+
+  - case: sk-kmeans-n-init
+    status: possible
+    repo: Frankluox/LightningFSL
+    commit: 76c8dc80386cdf0bb922c8a12a4d9fbbd0c2da9e
+    path: COS.py
+    lines:
+      93: kmeans = KMeans(n_clusters=num_cluster, random_state=0).fit(label_to_tensor_list[i][1])
+    requires: {file: requirements.txt, line: "scikit-learn==0.24.2"}
+    why: "n_init is not set, so it would run once instead of ten times. Whether the clusters differ depends on the data."
+
+  - case: np-solve-batched
+    status: possible
+    repo: wjn0/isaes
+    commit: 1c82324efd6f52c8c12bccb736bbc68ae373384e
+    path: rsae/baselines/oracle.py
+    lines:
+      60: coeffs = np.linalg.solve(Gram, rhs)
+      57: rhs = np.einsum('bmi,bm->bi', Ds, Y)
+    requires: {file: pyproject.toml, line: '"numpy>=1.21.0",'}
+    why: "A stack of vectors is passed. NumPy 2 raises an error for most sizes and is silent only when the batch and matrix sizes match."

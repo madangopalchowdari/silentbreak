@@ -26,6 +26,7 @@ NumPy 2.0 [changed this](https://github.com/numpy/numpy/blob/v2.5.5/doc/source/r
 - [The cases](docs/research/cases.yaml)
 - [Reproduction results](docs/research/reproduction.md): all 20 cases confirmed
 - [Existing tools on the 20 cases](docs/research/tool-results.md): none caught under our rule
+- [The changes in real code](docs/research/real-code.md): 11 of 20 confirmed
 
 ## Licence
 
