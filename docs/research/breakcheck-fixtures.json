@@ -1,0 +1,559 @@
+[
+ {
+  "id": "pd-cow-column-write",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    99,
+    2,
+    3
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    1,
+    2,
+    3
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-string-dtype-check",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "object",
+    "int64"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "str",
+    "int64"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-datetime-to-int",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    1711107360000000000
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    1711107360000000
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-groupby-observed",
+  "line": 4,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    3,
+    0
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    3
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-read-csv-none",
+  "line": 6,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 0,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 1,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-merge-inner-order",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    1,
+    1,
+    2
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    1,
+    2,
+    1
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-get-dummies-bool",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "uint8",
+    "uint8"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "bool",
+    "bool"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "pd-read-csv-category",
+  "line": 6,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "02139",
+    "10001"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    2139,
+    10001
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-float32-scalar-promotion",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": "float32",
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": "float64",
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-string-to-bool",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    false,
+    true
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    true,
+    true
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-solve-batched",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     1.0,
+     2.0
+    ],
+    [
+     1.5,
+     2.0
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     [
+      1.0,
+      2.0
+     ],
+     [
+      3.0,
+      4.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      1.0
+     ],
+     [
+      1.5,
+      2.0
+     ]
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-eig-complex",
+  "line": 4,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": "float64",
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": "complex128",
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-clip-nan",
+  "line": 4,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "1.0",
+    "2.0",
+    "2.0"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "nan",
+    "nan",
+    "nan"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "np-genfromtxt-str",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    {
+     "$breakcheck_type": "bytes",
+     "$breakcheck_value": "61"
+    },
+    {
+     "$breakcheck_type": "bytes",
+     "$breakcheck_value": "62"
+    }
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    "a",
+    "b"
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "sk-kmeans-n-init",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 503.7941920366044,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 504.1933763281305,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "sk-tree-value-fraction",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     50.0,
+     50.0,
+     50.0
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "sk-pca-sign",
+  "line": 5,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     0.3613865917853686,
+     -0.08452251406456868,
+     0.8566706059498351,
+     0.35828919715155066
+    ],
+    [
+     0.6565887712868425,
+     0.7301614347850263,
+     -0.173372662795857,
+     -0.07548101991746371
+    ],
+    [
+     -0.5820298513060652,
+     0.5979108301000858,
+     0.07623607582096302,
+     0.5458314320200758
+    ],
+    [
+     -0.31548719290397553,
+     0.3197231036661292,
+     0.47983898699463434,
+     -0.7536574252640453
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": [
+    [
+     0.36138659178536586,
+     -0.08452251406457367,
+     0.8566706059498354,
+     0.3582891971515518
+    ],
+    [
+     0.6565887712868398,
+     0.7301614347850306,
+     -0.17337266279585362,
+     -0.07548101991745389
+    ],
+    [
+     -0.5820298513060477,
+     0.5979108301000554,
+     0.07623607582092999,
+     0.5458314320201321
+    ],
+    [
+     0.3154871929040154,
+     -0.3197231036661757,
+     -0.47983898699464056,
+     0.7536574252640051
+    ]
+   ],
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ },
+ {
+  "id": "sk-log-loss-eps",
+  "line": 3,
+  "verdict": "CHANGED_UNDER_PROJECTION",
+  "reason": null,
+  "old": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 34.53917619362578,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  },
+  "new": {
+   "exception_class": null,
+   "kind": "value",
+   "payload": 36.04365338911715,
+   "provenance": [
+    "OPERATOR_FIXTURE"
+   ]
+  }
+ }
+]

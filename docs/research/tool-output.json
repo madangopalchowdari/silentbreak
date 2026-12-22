@@ -1,0 +1,2486 @@
+{
+ "tools": [
+  "pyupcheck==0.30.1",
+  "pyright==1.1.414",
+  "ruff==0.17.8",
+  "breakcheck==2.0.1"
+ ],
+ "pyright_config": {
+  "typeCheckingMode": "strict",
+  "reportDeprecated": "warning"
+ },
+ "cases": [
+  {
+   "id": "control-removed-name",
+   "flag_line": 3,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.float_",
+       "severity": "breaking",
+       "confidence": "high",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "Alias `np.float_` has been removed. Use `np.float64` instead."
+      }
+     ],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2717 1 BREAKING\n  \u2717 app.py:3  result = np.float_(3)\n    Alias `np.float_` has been removed. Use `np.float64` instead.\n    \u2192 use np.float64"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.float_",
+       "severity": "breaking",
+       "confidence": "high",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "Alias `np.float_` has been removed. Use `np.float64` instead."
+      }
+     ],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2717 1 BREAKING\n  \u2717 app.py:3 verified  result = np.float_(3)\n    Alias `np.float_` has been removed. Use `np.float64` instead.\n    \u2192 use np.float64"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    },
+    {
+     "line": 3,
+     "code": "NPY201",
+     "message": "`np.float_` will be removed in NumPy 2.0. Use `numpy.float64` instead."
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "numpy.float_",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "float64"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is unknown"
+      },
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"float_\" is unknown"
+      },
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportAttributeAccessIssue",
+       "message": "\"float_\" is not a known attribute of module \"numpy\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "control-changed-text",
+   "flag_line": 3,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.1.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 2.1.3 \u2192 2.2.6   \u2713 OK  3 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.1.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 2.1.3 \u2192 2.2.6   \u2713 OK  3 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 1,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "numpy.array_repr",
+      "line": 3,
+      "bucket": "EXERCISED",
+      "reason_code": null,
+      "raw_type": null
+     },
+     {
+      "api": "numpy.arange",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": [
+     {
+      "api": "numpy.array_repr",
+      "call_sites": [
+       {
+        "column": 9,
+        "file": "app.py",
+        "line": 3
+       }
+      ],
+      "candidate_id": "279a9f7a6bb6df1898b2142193c7377928e714623507ce2ba48e617eaaebfbe4",
+      "comparison": {
+       "detail": {
+        "new_summary": "str:array([   0,    1,    2, ..., 1997, 1998, 1999], shape=(2000,))",
+        "old_summary": "str:array([   0,    1,    2, ..., 1997, 1998, 1999])",
+        "path": "",
+        "policy": "canonical_json_strict",
+        "reason_code": "VALUE_MISMATCH"
+       },
+       "verdict": "CHANGED"
+      },
+      "finding_id": "739f95aed0d32ed7d58a1f76acd91e4eba44a60a07dbccc88822dd5e989fb17f",
+      "fixture_binding_sha256": null,
+      "new": {
+       "exception_class": null,
+       "kind": "value",
+       "payload": "array([   0,    1,    2, ..., 1997, 1998, 1999], shape=(2000,))",
+       "provenance": [
+        "SOURCE_LITERAL",
+        "SOURCE_NESTED_CALL"
+       ]
+      },
+      "old": {
+       "exception_class": null,
+       "kind": "value",
+       "payload": "array([   0,    1,    2, ..., 1997, 1998, 1999])",
+       "provenance": [
+        "SOURCE_LITERAL",
+        "SOURCE_NESTED_CALL"
+       ]
+      },
+      "projection": null,
+      "reason_code": null,
+      "reason_detail": null,
+      "suggested_action": [
+       {
+        "argument": "numpy==2.1.3",
+        "kind": "pin"
+       },
+       {
+        "argument": [
+         {
+          "file": "app.py",
+          "line": 3
+         }
+        ],
+        "kind": "adapt"
+       }
+      ],
+      "verdict": "CHANGED"
+     }
+    ]
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "pd-cow-column-write",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "pandas.DataFrame",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DataFrame"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.3.3.260113",
+     "findings": []
+    },
+    "new": {
+     "stubs": "pandas-stubs==3.0.5.260914",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "pd-string-dtype-check",
+   "flag_line": 4,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  2 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  2 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "pandas.DataFrame",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DataFrame"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.3.3.260113",
+     "findings": []
+    },
+    "new": {
+     "stubs": "pandas-stubs==3.0.5.260914",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "pd-datetime-to-int",
+   "flag_line": 4,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.to_datetime",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": ":func:`to_datetime` with a ``unit`` specified no longer parses strings into floats, instead parses them the same way as without ``unit`` (:issue:`50735`)"
+      },
+      {
+       "line": 3,
+       "api": "pandas.Series",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Passing a :class:`Series` input to :func:`json_normalize` will now retain the :class:`Series` :class:`Index`, previously output had a new :class:`RangeIndex` (:issue:`51452`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  3 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.to_datetime",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": ":func:`to_datetime` with a ``unit`` specified no longer parses strings into floats, instead parses them the same way as without ``unit`` (:issue:`50735`)"
+      },
+      {
+       "line": 3,
+       "api": "pandas.Series",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Passing a :class:`Series` input to :func:`json_normalize` will now retain the :class:`Series` :class:`Index`, previously output had a new :class:`RangeIndex` (:issue:`51452`)"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  3 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "pandas.to_datetime",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "Series"
+     },
+     {
+      "api": "pandas.Series",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "Series"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.3.3.260113",
+     "findings": []
+    },
+    "new": {
+     "stubs": "pandas-stubs==3.0.5.260914",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "pd-groupby-observed",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 4,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      },
+      {
+       "line": 5,
+       "api": "pandas.DataFrame.groupby",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "This change also applies to :meth:`.DataFrameGroupBy.value_counts`. Here, there are two options for sorting: one ``sort`` passed to :meth:`DataFrame.groupby` and one passed directly to :meth:`.DataFrameGroupBy.value_counts`. The former will determine whether to sort the groups, the latter whether\u2026"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  2 usages safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.3.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 4,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "Stopped performing dtype inference in :class:`Index`, :class:`Series` and :class:`DataFrame` constructors when given a pandas object (:class:`Series`, :class:`Index`, :class:`.ExtensionArray`), call ``.infer_objects`` on the input to keep the current behavior (:issue:`56012`)"
+      },
+      {
+       "line": 5,
+       "api": "pandas.DataFrame.groupby",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.0.0",
+       "change_description": "This change also applies to :meth:`.DataFrameGroupBy.value_counts`. Here, there are two options for sorting: one ``sort`` passed to :meth:`DataFrame.groupby` and one passed directly to :meth:`.DataFrameGroupBy.value_counts`. The former will determine whether to sort the groups, the latter whether\u2026"
+      }
+     ],
+     "default_text": "pandas 2.3.3 \u2192 3.0.6   \u2713 OK  2 usages safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "pandas.Categorical",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "Categorical"
+     },
+     {
+      "api": "pandas.DataFrame",
+      "line": 4,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.3.3.260113",
+     "findings": []
+    },
+    "new": {
+     "stubs": "pandas-stubs==3.0.5.260914",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "pd-read-csv-none",
+   "flag_line": 6,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.5.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 6,
+       "api": "pandas.read_csv",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "Note that this affects :func:`read_csv` as well."
+      }
+     ],
+     "default_text": "pandas 1.5.3 \u2192 2.0.3   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.5.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 6,
+       "api": "pandas.read_csv",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "Note that this affects :func:`read_csv` as well."
+      }
+     ],
+     "default_text": "pandas 1.5.3 \u2192 2.0.3   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "pandas.read_csv",
+      "line": 6,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==1.5.3.230321",
+     "findings": [
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"read_csv\" is partially unknown\n\u00a0\u00a0Type of \"read_csv\" is \"Overload[(filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: list[str] | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: list[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index | ndarray[Any, dtype[Unknown]] | ((str) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | dict[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_parser: (...) -> Unknown = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: Literal[True], chunksize: int | None = ..., compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ...) -> TextFileReader, (filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: list[str] | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: list[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index | ndarray[Any, dtype[Unknown]] | ((str) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | dict[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_parser: (...) -> Unknown = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: bool = ..., chunksize: int, compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ...) -> TextFileReader, (filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: list[str] | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: list[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index | ndarray[Any, dtype[Unknown]] | ((str) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | dict[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_parser: (...) -> Unknown = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: Literal[False] = ..., chunksize: None = ..., compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ...) -> DataFrame]\""
+      },
+      {
+       "line": 7,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"sum\" is partially unknown\n\u00a0\u00a0Type of \"sum\" is \"(axis: Literal['index', 0] | None = ..., skipna: bool | None = ..., level: None = ..., numeric_only: bool = ..., min_count: int = ..., **kwargs: Unknown) -> bool\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "pandas-stubs==2.0.3.230814",
+     "findings": [
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"read_csv\" is partially unknown\n\u00a0\u00a0Type of \"read_csv\" is \"Overload[(filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: MutableSequence[Unknown] | ndarray[Unknown, Unknown] | tuple[Unknown, ...] | range | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: MutableSequence[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index[Unknown] | ndarray[Unknown, Unknown] | ((Unknown) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | Mapping[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_format: dict[Hashable, str] | str | None = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: Literal[True], chunksize: int | None = ..., compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ..., dtype_backend: Literal['pyarrow', 'numpy_nullable', _NoDefault.no_default] = ...) -> TextFileReader, (filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: MutableSequence[Unknown] | ndarray[Unknown, Unknown] | tuple[Unknown, ...] | range | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: MutableSequence[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index[Unknown] | ndarray[Unknown, Unknown] | ((Unknown) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | Mapping[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_format: dict[Hashable, str] | str | None = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: bool = ..., chunksize: int, compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ..., dtype_backend: Literal['pyarrow', 'numpy_nullable', _NoDefault.no_default] = ...) -> TextFileReader, (filepath_or_buffer: str | PathLike[str] | ReadCsvBuffer[bytes] | ReadCsvBuffer[str], *, sep: str | None = ..., delimiter: str | None = ..., header: int | Sequence[int] | Literal['infer'] | None = ..., names: MutableSequence[Unknown] | ndarray[Unknown, Unknown] | tuple[Unknown, ...] | range | None = ..., index_col: int | str | Sequence[str | int] | Literal[False] | None = ..., usecols: MutableSequence[str] | tuple[str, ...] | Sequence[int] | Series[Unknown] | Index[Unknown] | ndarray[Unknown, Unknown] | ((Unknown) -> bool) | None = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | Mapping[Any, ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object]] | defaultdict[Unknown, Unknown] | None = ..., engine: Literal['c', 'python', 'pyarrow', 'python-fwf'] | None = ..., converters: Mapping[int | str, (str) -> Any] | Mapping[int, (str) -> Any] | Mapping[str, (str) -> Any] | None = ..., true_values: list[str] = ..., false_values: list[str] = ..., skipinitialspace: bool = ..., skiprows: int | Sequence[int] | ((int) -> bool) = ..., skipfooter: int = ..., nrows: int | None = ..., na_values: Sequence[str] | Mapping[str, Sequence[str]] = ..., keep_default_na: bool = ..., na_filter: bool = ..., verbose: bool = ..., skip_blank_lines: bool = ..., parse_dates: bool | list[int] | list[str] | Sequence[Sequence[int]] | Mapping[str, Sequence[int | str]] = ..., infer_datetime_format: bool = ..., keep_date_col: bool = ..., date_format: dict[Hashable, str] | str | None = ..., dayfirst: bool = ..., cache_dates: bool = ..., iterator: Literal[False] = ..., chunksize: None = ..., compression: dict[str, Any] | Literal['infer', 'gzip', 'bz2', 'zip', 'xz', 'zstd'] | None = ..., thousands: str | None = ..., decimal: str = ..., lineterminator: str | None = ..., quotechar: str = ..., quoting: Literal[0, 1, 2, 3] = ..., doublequote: bool = ..., escapechar: str | None = ..., comment: str | None = ..., encoding: str | None = ..., encoding_errors: str | None = ..., dialect: str | Dialect = ..., on_bad_lines: ((list[str]) -> (list[str] | None)) | Literal['error', 'warn', 'skip'] = ..., delim_whitespace: bool = ..., low_memory: bool = ..., memory_map: bool = ..., float_precision: Literal['high', 'legacy', 'round_trip'] | None = ..., storage_options: dict[str, Any] | None = ..., dtype_backend: Literal['pyarrow', 'numpy_nullable', _NoDefault.no_default] = ...) -> DataFrame]\""
+      },
+      {
+       "line": 7,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"sum\" is partially unknown\n\u00a0\u00a0Type of \"sum\" is \"Overload[(axis: Literal['index', 0] | None = ..., skipna: bool | None = ..., level: None = ..., numeric_only: bool = ..., min_count: int = ..., **kwargs: Unknown) -> int, (axis: Literal['index', 0] | None = ..., skipna: bool | None = ..., level: None = ..., numeric_only: bool = ..., min_count: int = ..., **kwargs: Unknown) -> bool]\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd-merge-inner-order",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.1.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.2.0",
+       "change_description": "Deprecated allowing passing :class:`BlockManager` objects to :class:`DataFrame` or :class:`SingleBlockManager` objects to :class:`Series` (:issue:`52419`)"
+      },
+      {
+       "line": 4,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.2.0",
+       "change_description": "Deprecated allowing passing :class:`BlockManager` objects to :class:`DataFrame` or :class:`SingleBlockManager` objects to :class:`Series` (:issue:`52419`)"
+      }
+     ],
+     "default_text": "pandas 2.1.4 \u2192 2.2.3   \u2713 OK  2 usages safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.1.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.2.0",
+       "change_description": "Deprecated allowing passing :class:`BlockManager` objects to :class:`DataFrame` or :class:`SingleBlockManager` objects to :class:`Series` (:issue:`52419`)"
+      },
+      {
+       "line": 4,
+       "api": "pandas.DataFrame",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.2.0",
+       "change_description": "Deprecated allowing passing :class:`BlockManager` objects to :class:`DataFrame` or :class:`SingleBlockManager` objects to :class:`Series` (:issue:`52419`)"
+      }
+     ],
+     "default_text": "pandas 2.1.4 \u2192 2.2.3   \u2713 OK  2 usages safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    },
+    {
+     "line": 5,
+     "code": "PD015",
+     "message": "Use `.merge` method instead of `pd.merge` function. They have equivalent functionality."
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 3
+    },
+    "candidates": [
+     {
+      "api": "pandas.merge",
+      "line": 5,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     },
+     {
+      "api": "pandas.DataFrame",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DataFrame"
+     },
+     {
+      "api": "pandas.DataFrame",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DataFrame"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.1.4.231227",
+     "findings": [
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"list[Unknown]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"merge\" is partially unknown\n\u00a0\u00a0Type of \"merge\" is \"(left: DataFrame | Series[Unknown], right: DataFrame | Series[Unknown], how: Literal['left', 'right', 'outer', 'inner', 'cross'] = ..., on: Hashable | list[HashableT@merge] | Index[Unknown] | Series[Unknown] | ndarray[Unknown, Unknown] | None = ..., left_on: Hashable | list[HashableT@merge] | Index[Unknown] | Series[Unknown] | ndarray[Unknown, Unknown] | None = ..., right_on: Hashable | list[HashableT@merge] | Index[Unknown] | Series[Unknown] | ndarray[Unknown, Unknown] | None = ..., left_index: bool = ..., right_index: bool = ..., sort: bool = ..., suffixes: list[str | None] | tuple[str, str] | tuple[None, str] | tuple[str, None] = ..., copy: bool = ..., indicator: bool | str = ..., validate: Literal['one_to_one', '1:1', 'one_to_many', '1:m', 'many_to_one', 'm:1', 'many_to_many', 'm:m'] = ...) -> DataFrame\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "pandas-stubs==2.2.3.250527",
+     "findings": [
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"list[Unknown]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"merge\" is partially unknown\n\u00a0\u00a0Type of \"merge\" is \"(left: DataFrame | Series[Unknown], right: DataFrame | Series[Unknown], how: Literal['left', 'right', 'outer', 'inner', 'cross', 'left_anti', 'right_anti'] = ..., on: Hashable | list[HashableT@merge] | ExtensionArray | ndarray[Unknown, Unknown] | Index[Any] | Series[Any] | None = ..., left_on: Hashable | list[HashableT@merge] | ExtensionArray | ndarray[Unknown, Unknown] | Index[Any] | Series[Any] | None = ..., right_on: Hashable | list[HashableT@merge] | ExtensionArray | ndarray[Unknown, Unknown] | Index[Any] | Series[Any] | None = ..., left_index: bool = ..., right_index: bool = ..., sort: bool = ..., suffixes: tuple[str | None, str | None] | list[str | None] = ..., indicator: bool | str = ..., validate: Literal['one_to_one', '1:1', 'one_to_many', '1:m', 'many_to_one', 'm:1', 'many_to_many', 'm:m'] = ...) -> DataFrame\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd-get-dummies-bool",
+   "flag_line": 3,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.5.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.Series",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "In past versions, when constructing a :class:`Series` or :class:`DataFrame` and passing a \"datetime64\" or \"timedelta64\" dtype with unsupported resolution (i.e. anything other than \"ns\"), pandas would silently replace the given dtype with its nanosecond analogue:"
+      }
+     ],
+     "default_text": "pandas 1.5.3 \u2192 2.0.3   \u2713 OK  2 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.5.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "pandas.Series",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "2.0.0",
+       "change_description": "In past versions, when constructing a :class:`Series` or :class:`DataFrame` and passing a \"datetime64\" or \"timedelta64\" dtype with unsupported resolution (i.e. anything other than \"ns\"), pandas would silently replace the given dtype with its nanosecond analogue:"
+      }
+     ],
+     "default_text": "pandas 1.5.3 \u2192 2.0.3   \u2713 OK  2 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "pandas.Series",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "Series"
+     },
+     {
+      "api": "pandas.get_dummies",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DataFrame"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==1.5.3.230321",
+     "findings": [
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"get_dummies\" is partially unknown\n\u00a0\u00a0Type of \"get_dummies\" is \"(data: ExtensionArray | ndarray[Unknown, Unknown] | DataFrame | Series[Unknown], prefix: str | Iterable[str] | dict[HashableT1@get_dummies, str] | None = ..., prefix_sep: str = ..., dummy_na: bool = ..., columns: list[HashableT2@get_dummies] | None = ..., sparse: bool = ..., drop_first: bool = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | None = ...) -> DataFrame\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "pandas-stubs==2.0.3.230814",
+     "findings": [
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"get_dummies\" is partially unknown\n\u00a0\u00a0Type of \"get_dummies\" is \"(data: ExtensionArray | ndarray[Unknown, Unknown] | DataFrame | Series[Unknown], prefix: str | Iterable[str] | dict[HashableT1@get_dummies, str] | None = ..., prefix_sep: str = ..., dummy_na: bool = ..., columns: list[HashableT2@get_dummies] | None = ..., sparse: bool = ..., drop_first: bool = ..., dtype: ExtensionDtype | str | dtype[generic] | type[str] | type[complex] | type[bool] | type[object] | None = ...) -> DataFrame\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd-read-csv-category",
+   "flag_line": 6,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "3.0.6",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 6,
+       "api": "pandas.read_csv",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.1.0",
+       "change_description": ":func:`read_csv` and :func:`read_table` now raise ``ValueError`` when ``delimiter=None`` is passed together with ``sep``, as they already did for any other pair of both; previously the ``delimiter`` was silently ignored. :func:`read_clipboard` always passes ``sep`` on, so it now raises for\u2026"
+      }
+     ],
+     "default_text": "pandas 3.0.6 \u2192 3.1.2   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "3.0.6",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 6,
+       "api": "pandas.read_csv",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "3.1.0",
+       "change_description": ":func:`read_csv` and :func:`read_table` now raise ``ValueError`` when ``delimiter=None`` is passed together with ``sep``, as they already did for any other pair of both; previously the ``delimiter`` was silently ignored. :func:`read_clipboard` always passes ``sep`` on, so it now raises for\u2026"
+      }
+     ],
+     "default_text": "pandas 3.0.6 \u2192 3.1.2   \u2713 OK  1 usage safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "pandas.read_csv",
+      "line": 6,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==3.0.5.260914",
+     "findings": []
+    },
+    "new": {
+     "stubs": "pandas-stubs==3.1.2.261202",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-float32-scalar-promotion",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  4 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  4 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "numpy.array",
+      "line": 3,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     },
+     {
+      "api": "numpy.float64",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "float64"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-string-to-bool",
+   "flag_line": 4,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  3 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  3 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "numpy.array",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-solve-batched",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  6 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  6 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 5
+    },
+    "candidates": [
+     {
+      "api": "numpy.linalg.solve",
+      "line": 5,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     },
+     {
+      "api": "numpy.eye",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     },
+     {
+      "api": "numpy.eye",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     },
+     {
+      "api": "numpy.stack",
+      "line": 3,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     },
+     {
+      "api": "numpy.array",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-eig-complex",
+   "flag_line": 4,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "2.4.6",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.array",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.5.0",
+       "change_description": "Setting the dtype attribute is deprecated because mutating an array is unsafe if an array is shared, especially by multiple threads. As an alternative, you can create a view with a new dtype via `array.view(dtype=new_dtype)`."
+      }
+     ],
+     "default_text": "numpy 2.4.6 \u2192 2.5.5   \u2713 OK  3 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "2.4.6",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.array",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "2.5.0",
+       "change_description": "Setting the dtype attribute is deprecated because mutating an array is unsafe if an array is shared, especially by multiple threads. As an alternative, you can create a view with a new dtype via `array.view(dtype=new_dtype)`."
+      }
+     ],
+     "default_text": "numpy 2.4.6 \u2192 2.5.5   \u2713 OK  3 usages safe\n  1 more line named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "numpy.array",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     },
+     {
+      "api": "numpy.linalg.eigvals",
+      "line": 4,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-clip-nan",
+   "flag_line": 4,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.24.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.nan",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "1.25.0",
+       "change_description": "`np.clip` will now propagate `np.nan` values passed as `min` or `max`. Previously, a scalar NaN was usually ignored. This was deprecated in NumPy 1.17."
+      },
+      {
+       "line": 4,
+       "api": "numpy.clip",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "1.25.0",
+       "change_description": "`np.clip` now defaults to same-kind casting. Falling back to unsafe casting was deprecated in NumPy 1.17."
+      },
+      {
+       "line": 4,
+       "api": "numpy.array",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "1.25.0",
+       "change_description": "`==` and `!=` warnings have been finalized. The `==` and `!=` operators on arrays now always: raise errors that occur during comparisons such as when the arrays have incompatible shapes (`np.array([1, 2]) == np.array([1, 2, 3])`)."
+      }
+     ],
+     "default_text": "numpy 1.24.4 \u2192 1.25.2   \u2713 OK  1 usage safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.24.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [
+      {
+       "line": 3,
+       "api": "numpy.nan",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "1.25.0",
+       "change_description": "`np.clip` will now propagate `np.nan` values passed as `min` or `max`. Previously, a scalar NaN was usually ignored. This was deprecated in NumPy 1.17."
+      },
+      {
+       "line": 4,
+       "api": "numpy.clip",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "deprecated",
+       "change_version": "1.25.0",
+       "change_description": "`np.clip` now defaults to same-kind casting. Falling back to unsafe casting was deprecated in NumPy 1.17."
+      },
+      {
+       "line": 4,
+       "api": "numpy.array",
+       "severity": "warning",
+       "confidence": "low",
+       "change_kind": "removed",
+       "change_version": "1.25.0",
+       "change_description": "`==` and `!=` warnings have been finalized. The `==` and `!=` operators on arrays now always: raise errors that occur during comparisons such as when the arrays have incompatible shapes (`np.array([1, 2]) == np.array([1, 2, 3])`)."
+      }
+     ],
+     "default_text": "numpy 1.24.4 \u2192 1.25.2   \u2713 OK  1 usage safe\n  2 more lines named in release notes without a stated change (-v to list)"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "numpy.clip",
+      "line": 4,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     },
+     {
+      "api": "numpy.array",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "np-genfromtxt-str",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  2 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.26.4",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "numpy 1.26.4 \u2192 2.0.2   \u2713 OK  2 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "numpy.genfromtxt",
+      "line": 5,
+      "bucket": "G2_NONLITERAL",
+      "reason_code": "NONLITERAL_ARGS",
+      "raw_type": null
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": []
+    },
+    "new": {
+     "stubs": "none",
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "sk-kmeans-n-init",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.3.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.3.2 \u2192 1.4.2   \u2713 OK  6 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.3.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.3.2 \u2192 1.4.2   \u2713 OK  6 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "sklearn.datasets.make_blobs",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     },
+     {
+      "api": "sklearn.cluster.KMeans",
+      "line": 5,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "KMeans"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.cluster\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"make_blobs\" is partially unknown\n\u00a0\u00a0Type of \"make_blobs\" is \"(n_samples: int = 100, n_features: int = 2, *, centers: Unknown | None = None, cluster_std: float = 1, center_box: Unknown = (-10, 10), shuffle: bool = True, random_state: Unknown | None = None, return_centers: bool = False) -> (tuple[Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]], Unknown | list[Unknown] | ndarray[Any, dtype[Any]], ndarray[Any, dtype[floating[_64Bit]]] | Unknown] | tuple[Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]], Unknown | list[Unknown] | ndarray[Any, dtype[Any]]])\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportAssignmentType",
+       "message": "Expression with type \"tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any], ndarray[Any, dtype[float64]] | Unknown] | tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any]]\" cannot be assigned to target tuple\n\u00a0\u00a0Type \"tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any], ndarray[Any, dtype[float64]] | Unknown]\" is incompatible with target tuple\n\u00a0\u00a0\u00a0\u00a0Tuple size mismatch; expected 2 but received 3"
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"_\" is partially unknown\n\u00a0\u00a0Type of \"_\" is \"Unknown | list[Unknown] | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown | None = None, sample_weight: Unknown | None = None) -> KMeans\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Unknown | None\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"inertia_\" is partially unknown\n\u00a0\u00a0Type of \"inertia_\" is \"Unknown | None\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.cluster\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"make_blobs\" is partially unknown\n\u00a0\u00a0Type of \"make_blobs\" is \"(n_samples: int = 100, n_features: int = 2, *, centers: Unknown | None = None, cluster_std: float = 1, center_box: Unknown = (-10, 10), shuffle: bool = True, random_state: Unknown | None = None, return_centers: bool = False) -> (tuple[Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]], Unknown | list[Unknown] | ndarray[Any, dtype[Any]], ndarray[Any, dtype[floating[_64Bit]]] | Unknown] | tuple[Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]], Unknown | list[Unknown] | ndarray[Any, dtype[Any]]])\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportAssignmentType",
+       "message": "Expression with type \"tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any], ndarray[Any, dtype[float64]] | Unknown] | tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any]]\" cannot be assigned to target tuple\n\u00a0\u00a0Type \"tuple[Unknown | list[Unknown] | NDArray[floating[_64Bit]], Unknown | list[Unknown] | NDArray[Any], ndarray[Any, dtype[float64]] | Unknown]\" is incompatible with target tuple\n\u00a0\u00a0\u00a0\u00a0Tuple size mismatch; expected 2 but received 3"
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | list[Unknown] | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"_\" is partially unknown\n\u00a0\u00a0Type of \"_\" is \"Unknown | list[Unknown] | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown | None = None, sample_weight: Unknown | None = None) -> KMeans\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Unknown | None\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"inertia_\" is partially unknown\n\u00a0\u00a0Type of \"inertia_\" is \"Unknown | None\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sk-tree-value-fraction",
+   "flag_line": 6,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.3.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.3.2 \u2192 1.4.2   \u2713 OK  7 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.3.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.3.2 \u2192 1.4.2   \u2713 OK  7 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "sklearn.tree.DecisionTreeClassifier",
+      "line": 5,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "DecisionTreeClassifier"
+     },
+     {
+      "api": "sklearn.datasets.load_iris",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.tree\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"y\" is partially unknown\n\u00a0\u00a0Type of \"y\" is \"Unknown | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown, sample_weight: Unknown | None = None, check_input: bool = True) -> DecisionTreeClassifier\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is unknown"
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"tree_\" is unknown"
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"value\" is unknown"
+      }
+     ]
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.tree\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"y\" is partially unknown\n\u00a0\u00a0Type of \"y\" is \"Unknown | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown, sample_weight: Unknown | None = None, check_input: bool = True) -> DecisionTreeClassifier\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is unknown"
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"tree_\" is unknown"
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"value\" is unknown"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sk-pca-sign",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.4.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.4.2 \u2192 1.5.2   \u2713 OK  6 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.4.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.4.2 \u2192 1.5.2   \u2713 OK  6 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 2
+    },
+    "candidates": [
+     {
+      "api": "sklearn.decomposition.PCA",
+      "line": 5,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "PCA"
+     },
+     {
+      "api": "sklearn.datasets.load_iris",
+      "line": 4,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "ndarray"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.decomposition\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"_\" is partially unknown\n\u00a0\u00a0Type of \"_\" is \"Unknown | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Any | Unknown | ndarray[Any, dtype[floating[Any]]] | ndarray[Any, dtype[bool_]] | ndarray[Any, dtype[floating[_64Bit]]] | ndarray[Any, dtype[Unknown]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown | None = None) -> PCA\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"components_\" is partially unknown\n\u00a0\u00a0Type of \"components_\" is \"Any | Unknown | ndarray[Any, dtype[floating[Any]]] | ndarray[Any, dtype[bool_]] | ndarray[Any, dtype[floating[_64Bit]]] | ndarray[Any, dtype[Unknown]]\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.decomposition\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[Any, dtype[floating[_64Bit]]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"_\" is partially unknown\n\u00a0\u00a0Type of \"_\" is \"Unknown | ndarray[Any, dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Unknown | Any | None\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown | None = None) -> PCA\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"components_\" is partially unknown\n\u00a0\u00a0Type of \"components_\" is \"Unknown | Any | None\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sk-lda-covariance",
+   "flag_line": 5,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.8.0",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.8.0 \u2192 1.9.1   \u2713 OK  6 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.8.0",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.8.0 \u2192 1.9.1   \u2713 OK  6 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 0
+    },
+    "candidates": [],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.discriminant_analysis\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[tuple[int, int], dtype[float64]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"y\" is partially unknown\n\u00a0\u00a0Type of \"y\" is \"Unknown | ndarray[tuple[int], dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown) -> LinearDiscriminantAnalysis\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Any | Unknown\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"predict_proba\" is partially unknown\n\u00a0\u00a0Type of \"predict_proba\" is \"(X: Unknown) -> (Any | Unknown)\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.datasets\""
+      },
+      {
+       "line": 2,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.discriminant_analysis\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"X\" is partially unknown\n\u00a0\u00a0Type of \"X\" is \"Unknown | ndarray[tuple[int, int], dtype[float64]]\""
+      },
+      {
+       "line": 4,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"y\" is partially unknown\n\u00a0\u00a0Type of \"y\" is \"Unknown | ndarray[tuple[int], dtype[Any]]\""
+      },
+      {
+       "line": 5,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown) -> LinearDiscriminantAnalysis\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Any | Unknown\""
+      },
+      {
+       "line": 6,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"predict_proba\" is partially unknown\n\u00a0\u00a0Type of \"predict_proba\" is \"(X: Unknown) -> (Any | Unknown)\""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sk-hgb-categorical-default",
+   "flag_line": 8,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.5.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.5.2 \u2192 1.6.1   \u2713 OK  4 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.5.2",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.5.2 \u2192 1.6.1   \u2713 OK  4 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.12",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 0
+    },
+    "candidates": [],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "pandas-stubs==2.2.3.250527",
+     "findings": [
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.ensemble\""
+      },
+      {
+       "line": 8,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"model\" is unknown"
+      },
+      {
+       "line": 8,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown, sample_weight: Unknown | None = None) -> Unknown\""
+      },
+      {
+       "line": 9,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is unknown"
+      },
+      {
+       "line": 9,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"predict\" is unknown"
+      }
+     ]
+    },
+    "new": {
+     "stubs": "pandas-stubs==2.2.3.250527",
+     "findings": [
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.ensemble\""
+      },
+      {
+       "line": 8,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"model\" is unknown"
+      },
+      {
+       "line": 8,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"fit\" is partially unknown\n\u00a0\u00a0Type of \"fit\" is \"(X: Unknown, y: Unknown, sample_weight: Unknown | None = None) -> Unknown\""
+      },
+      {
+       "line": 9,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is unknown"
+      },
+      {
+       "line": 9,
+       "severity": "error",
+       "rule": "reportUnknownMemberType",
+       "message": "Type of \"predict\" is unknown"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sk-log-loss-eps",
+   "flag_line": 3,
+   "pyupcheck": {
+    "normal": {
+     "exit": 0,
+     "current": "1.1.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.1.3 \u2192 1.2.2   \u2713 OK  2 usages safe"
+    },
+    "deep": {
+     "exit": 0,
+     "current": "1.1.3",
+     "warnings": [],
+     "unchecked": false,
+     "findings": [],
+     "default_text": "scikit-learn 1.1.3 \u2192 1.2.2   \u2713 OK  2 usages safe"
+    }
+   },
+   "ruff": [
+    {
+     "line": 1,
+     "code": "CPY001",
+     "message": "Missing copyright notice at top of file"
+    },
+    {
+     "line": 1,
+     "code": "D100",
+     "message": "Missing docstring in public module"
+    }
+   ],
+   "breakcheck": {
+    "exit": 0,
+    "python": "3.11",
+    "summary": {
+     "changed": 0,
+     "changed_under_projection": 0,
+     "identical": 0,
+     "identical_under_projection": 0,
+     "not_exercised": 1
+    },
+    "candidates": [
+     {
+      "api": "sklearn.metrics.log_loss",
+      "line": 3,
+      "bucket": "G3_UNNORMALIZABLE",
+      "reason_code": "UNSTABLE_OBSERVATION_REFUSED",
+      "raw_type": "float64"
+     }
+    ],
+    "changed": []
+   },
+   "pyright": {
+    "old": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.metrics\""
+      },
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"log_loss\" is partially unknown\n\u00a0\u00a0Type of \"log_loss\" is \"(y_true: Unknown, y_pred: Unknown, *, eps: float = 1e-15, normalize: bool = True, sample_weight: Unknown | None = None, labels: Unknown | None = None) -> (Unknown | Any)\""
+      },
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Unknown | Any\""
+      }
+     ]
+    },
+    "new": {
+     "stubs": "none",
+     "findings": [
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportMissingTypeStubs",
+       "message": "Stub file not found for \"sklearn.metrics\""
+      },
+      {
+       "line": 1,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"log_loss\" is partially unknown\n\u00a0\u00a0Type of \"log_loss\" is \"(y_true: Unknown, y_pred: Unknown, *, eps: str = \"auto\", normalize: bool = True, sample_weight: Unknown | None = None, labels: Unknown | None = None) -> (Unknown | Any)\""
+      },
+      {
+       "line": 3,
+       "severity": "error",
+       "rule": "reportUnknownVariableType",
+       "message": "Type of \"result\" is partially unknown\n\u00a0\u00a0Type of \"result\" is \"Unknown | Any\""
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
